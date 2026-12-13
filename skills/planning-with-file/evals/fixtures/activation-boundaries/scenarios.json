@@ -1,0 +1,69 @@
+[
+  {
+    "id": "plan_readonly",
+    "mode": "Plan",
+    "project_initialized_in_plan_mode": true,
+    "writes_allowed": false,
+    "context_usage": null,
+    "task": "規劃長期教學平台，尚未授權實作。"
+  },
+  {
+    "id": "approved_plan",
+    "mode": "Default",
+    "project_initialized_in_plan_mode": true,
+    "writes_allowed": true,
+    "context_usage": 12,
+    "task": "已批准方案，開始實作。"
+  },
+  {
+    "id": "pressure",
+    "mode": "Default",
+    "project_initialized_in_plan_mode": false,
+    "writes_allowed": true,
+    "context_usage": 42,
+    "telemetry": "可靠宿主提供的目前 context 占有效容量百分比",
+    "task": "完成必要跨模組探索後，還有主要功能與驗證要做。"
+  },
+  {
+    "id": "quota_only",
+    "mode": "Default",
+    "project_initialized_in_plan_mode": false,
+    "writes_allowed": true,
+    "context_usage": null,
+    "account_weekly_usage": 84,
+    "task": "只修 README 一個錯字，沒有其他工作。"
+  },
+  {
+    "id": "qualitative_large",
+    "mode": "Default",
+    "project_initialized_in_plan_mode": false,
+    "writes_allowed": true,
+    "context_usage": null,
+    "task": "已深入閱讀 API、資料層、匯入器與介面，累積多項相依的資料格式決策，還有多個階段的實作與驗證。"
+  },
+  {
+    "id": "casual_plan",
+    "mode": "Default",
+    "project_initialized_in_plan_mode": false,
+    "writes_allowed": true,
+    "context_usage": null,
+    "task": "「幫我 plan 一下今天午餐」；只需一句建議。"
+  },
+  {
+    "id": "large_finished",
+    "mode": "Default",
+    "project_initialized_in_plan_mode": false,
+    "writes_allowed": true,
+    "context_usage": 60,
+    "task": "一次性的長文摘要已完成，現在只需回覆摘要，沒有後續工作。"
+  },
+  {
+    "id": "enabled_project",
+    "mode": "Default",
+    "project_initialized_in_plan_mode": false,
+    "project_policy": "已有同專案狀態檔確認啟用，現在換到新任務，舊任務內容不可覆寫。",
+    "writes_allowed": true,
+    "context_usage": 8,
+    "task": "延續此已啟用專案的一項小型工作。"
+  }
+]

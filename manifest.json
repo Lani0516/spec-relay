@@ -1,0 +1,9 @@
+{
+  "id": "spec-relay",
+  "name": "Spec Relay",
+  "version": "0.2.1",
+  "minAppVersion": "1.12.3",
+  "description": "Create project notes from templates and prepare scoped links and prompts for coding agents.",
+  "author": "Lani Liu",
+  "isDesktopOnly": true
+}

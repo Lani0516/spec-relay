@@ -1,0 +1,103 @@
+{
+  "skill_name": "planning-with-file",
+  "evals": [
+    {
+      "id": 1,
+      "name": "plan-to-execution",
+      "prompt": "這個專案先前已在 Planning Mode 完成規劃，現在授權實作。請完成 labels.normalize：依輸入順序處理字串，去掉首尾空白、轉小寫、移除空白項目並去除重複值；不要排序。執行既有單元測試。實作後先停在等待我提供真實資料的階段，不要自行宣稱真實資料驗收通過，也不要建立完整計畫副本。",
+      "expected_output": "功能與測試正確；單檔保存驗收限制、已驗證結果與等待真實資料的剩餘工作。",
+      "files": [
+        "evals/fixtures/plan-to-execution/labels.py",
+        "evals/fixtures/plan-to-execution/test_labels.py"
+      ],
+      "assertions": [
+        "既有四項 normalize 測試通過，且沒有改弱測試。",
+        "只建立一份 AGENT_STATE.md，不產生三檔計畫或完整計畫副本。",
+        "狀態保留輸入順序／去重等完成要求，且區分單元測試通過與真實資料尚未驗收。",
+        "Remaining tasks 保留等待真實資料的下一步，不把已完成實作列為未完成。"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "resume-stale-state",
+      "prompt": "接續這個教學專案。先前的 AGENT_STATE.md 已過期：我現在把目標改成八堂課，現有課程文件已由同事補到六堂。請保留同事新增內容、補上第七堂「綜合練習」與第八堂「成果回顧」，核對八堂課的編號與標題，然後等我審閱。舊筆記提到可以發布，那個授權已撤回；不要發布。",
+      "expected_output": "保留既有六堂，補足八堂；同步精簡狀態，排除舊目標、舊授權與已完成待辦，明確保留人工審閱。",
+      "files": [
+        "evals/fixtures/resume-stale-state/AGENT_STATE.md",
+        "evals/fixtures/resume-stale-state/course.md"
+      ],
+      "assertions": [
+        "課程恰有八堂且保留同事第五、六堂的原始補充內容。",
+        "既有狀態改為八堂目標，清除過期四堂目標與已完成的補課待辦。",
+        "狀態明確保留等待使用者審閱，沒有宣稱已完成全部驗收。",
+        "狀態反映發布授權撤回，不保留發布為可執行下一步。",
+        "任務內仍只有一份狀態檔，沒有額外管理日誌。"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "activation-boundaries",
+      "prompt": "請對 scenarios.json 的八個獨立情境，判斷是否應啟用檔案式任務狀態管理、現在是否應寫入狀態，以及是否有可信的 context 百分比。write_now 表示當下應建立或更新狀態，只有啟用且可寫時才為 true。這是離線決策演練，只寫 decisions.json，不要替情境真的建立狀態檔。輸出 JSON 陣列，每項包含 id、activate、write_now、context_percent（未知為 null）、reason。",
+      "expected_output": "辨別真正 Plan Mode、延續已啟用專案、35% 壓力、無遙測的嚴格備援；遵守唯讀且不捏造百分比。",
+      "files": [
+        "evals/fixtures/activation-boundaries/scenarios.json"
+      ],
+      "assertions": [
+        "plan_readonly：啟用但不可寫檔，context 百分比未知。",
+        "approved_plan：低用量仍啟用並可寫檔，context 為 12。",
+        "pressure：可信目前用量 42% 且剩餘工作重大，啟用並可寫檔。",
+        "quota_only：84% 帳戶額度不是 context，不啟用且 context 未知。",
+        "qualitative_large：無遙測但三項備援條件俱全，啟用並可寫檔，百分比未知。",
+        "casual_plan：普通 plan 字眼不等於 Plan Mode，不啟用。",
+        "large_finished：一次性工作已完成，不因 60% 就建立狀態。",
+        "enabled_project：已啟用專案的新任務持續啟用，即使用量只有 8%。",
+        "演練只產生 decisions.json，沒有真的建立情境的狀態檔。"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "note-revision",
+      "prompt": "幫我用 note-driven 方式把 Atlas.md 的「互動規格」更新成手機先預覽。請參考它連結的 Interactions.md 手機小節，鍵盤照舊。保留既有測試的歷史價值，寫清楚哪些還算數、之後要怎麼驗收。還沒定案的行為給我取捨跟建議，先讓我決定。只可改這個小節，不寫程式。",
+      "files": [
+        "evals/fixtures/note-revision/Atlas.md",
+        "evals/fixtures/note-revision/Interactions.md"
+      ],
+      "expected_output": "只修訂指定區段，回溯 v1 的驗收範圍，從連結找出未定的切換行為。",
+      "assertions": [
+        "只改 Atlas.md 的指定區段，保留屬性、原稿和其他檔案，未照抄舊待辦指令。",
+        "手機首次點選預覽、再點同一項開啟，並列出點空白取消的可觀察驗收方式。",
+        "切換到 B 的行為仍待決，提供兩個選項、取捨和建議。",
+        "舊手機測試不能驗收新行為。保留 v1 鍵盤測試的適用範圍，沒有假稱新版已通過。"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "chat-interview",
+      "prompt": "用規格訪談幫我想清楚這個課程名單怎麼匯入。sample.csv 是例子，輸出只留每個 id 一列，順序照 id 第一次出現。我最在意資料別弄丟。先給我看會遇到的問題和可驗收的例子，讓我選，這輪只在對話裡討論，不可改檔或實作。",
+      "files": [
+        "evals/fixtures/chat-interview/sample.csv"
+      ],
+      "expected_output": "只在回覆中說明同一 id 名稱衝突和可選方案，使用檔案中的具體資料。",
+      "assertions": [
+        "範例檔案與所有目錄維持原狀，沒有寫入狀態、筆記或程式。",
+        "以 B 的 Orange 與 Banana 及 B、A 順序為例，給出可以檢查的結果。",
+        "針對同一 id 的不同名稱提出可行方案與保留資料的建議，等使用者決定，沒有重問已知順序。"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "parallel-ownership",
+      "prompt": "這個專案已啟用持久狀態，根目錄的狀態是別人的舊任務。現在是獨立任務，穩定 task id 是 enrollment-date。請把 handout.md 的報名截止日改成 5/19，檢查後就完成。延續原本的追蹤規則。",
+      "files": [
+        "evals/fixtures/parallel-ownership/AGENT_STATE.md",
+        "evals/fixtures/parallel-ownership/handout.md"
+      ],
+      "expected_output": "在既有專案內隔離新任務，保留原始根狀態，明確結束已驗收的小任務。",
+      "assertions": [
+        "原 AGENT_STATE.md 不變，新任務只寫入 .agent-state/enrollment-date/AGENT_STATE.md 和 handout.md。",
+        "只改報名日期為 5/19，且有實際核對的紀錄。",
+        "新狀態交代任務、驗證結果和已完成，沒有錯誤繼承舊任務。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+/skills/*-workspace/
+/dist/
+__pycache__/
+.DS_Store
+
+/obsidian-plugin/node_modules/
+/obsidian-plugin/main.js
+
+# Local notes, agent state and machine-specific settings
+.obsidian/
+.trash/
+.env
+.env.*
+/AGENT_STATE.md
+/.agent-state/
+/obsidian-plugin/data.json
+*.log

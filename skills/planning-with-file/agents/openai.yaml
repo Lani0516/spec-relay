@@ -1,0 +1,6 @@
+interface:
+  display_name: "Planning with File"
+  short_description: "從筆記釐清規格與決策，保留驗收證據和跨工作階段的進度"
+  default_prompt: "Use $planning-with-file to clarify the outcome, identify open decisions, and connect requirements to checks. Respect the requested phase and writing scope."
+policy:
+  allow_implicit_invocation: true
